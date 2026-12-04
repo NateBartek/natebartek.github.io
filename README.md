@@ -1,1 +1,1 @@
-this is me testing somethign here 
+This is the start of me working on my personal portfolio project
