@@ -18,8 +18,10 @@
 .hero__title {
   position: absolute;
   top: clamp(24px, 6vh, 64px);
-  right: clamp(20px, 5vw, 72px);
-  text-align: right;
+  left: 0;
+  right: 0;
+  padding: 0 1rem;
+  text-align: center;
 }
 
 .hero__title h1 {

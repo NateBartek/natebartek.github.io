@@ -66,7 +66,7 @@ export function Hero() {
       <svg className="hero__scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
         {/* sky, sun and far mountains */}
         <rect width={1200} height={600} fill="#D8ECFA" />
-        <circle cx={420} cy={40} r={26} fill="#FFF3C4" />
+        <circle cx={250} cy={40} r={26} fill="#FFF3C4" />
         <polygon points="0,260 180,140 340,220 520,100 700,200 880,120 1040,180 1200,110 1200,600 0,600" fill="#E9F1F8" />
         <polygon points="496,116 520,100 544,116 524,112" fill="#FFFFFF" />
         <polygon points="860,132 880,120 900,132 882,128" fill="#FFFFFF" />
