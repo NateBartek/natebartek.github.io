@@ -17,8 +17,7 @@ export function About() {
         About
       </h2>
       <p className="section__lead">
-        Write a few sentences about yourself here: what you study, what you like building, and what you get up to
-        when you're not at a computer.
+        My name is nate bartek
       </p>
 
       <h3 className="section__subtitle">Skills, rated like ski runs</h3>

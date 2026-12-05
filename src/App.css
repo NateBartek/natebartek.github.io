@@ -2,7 +2,7 @@
 
 .hero {
   position: relative;
-  height: 65vh;
+  height: 75vh;
   min-height: 420px;
   overflow: hidden;
   background: #d8ecfa;
@@ -84,21 +84,25 @@
 
 /* ---------- Trail sign navigation ---------- */
 
+/* ---------- Trail sign navigation ---------- */
+
+
 .trail-sign {
   position: absolute;
   left: clamp(16px, 6vw, 80px);
   bottom: clamp(32px, 8vh, 80px);
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.5em;
+  font-size: 1.35rem;
 }
 
 .trail-sign__post {
   position: absolute;
-  left: 2.25rem;
-  top: -1rem;
+  left: 2.25em;
+  top: -1em;
   bottom: -100vh; /* runs down past the bottom of the hero */
-  width: 12px;
+  width: 0.75em;
   background: #7a5236;
   border-radius: 3px 3px 0 0;
 }
@@ -107,19 +111,24 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.6em;
   width: max-content;
-  padding: 0.55rem 2.2rem 0.55rem 1rem;
+  padding: 0.55em 2.2em 0.55em 1em;
   background: #f7f2e8;
   color: #2b2b2b;
   font-weight: 600;
   text-decoration: none;
-  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%);
-  box-shadow: inset 0 -3px 0 rgba(122, 82, 54, 0.35);
+  clip-path: polygon(0 0, calc(100% - 1em) 0, 100% 50%, calc(100% - 1em) 100%, 0 100%);
+  box-shadow: inset 0 -0.2em 0 rgba(122, 82, 54, 0.35);
   transform-origin: left center;
   transition:
     transform 0.25s ease,
     background 0.2s ease;
+}
+
+.trail-sign__plank .run-icon {
+  width: 0.9em;
+  height: 0.9em;
 }
 
 .trail-sign__plank:hover,
