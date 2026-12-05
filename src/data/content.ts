@@ -44,7 +44,7 @@ export const projects: Project[] = [
 ]
 
 export const links = {
-  email: 'you@example.com',
+  email: 'NathanBartek0@gmail.com',
   github: 'https://github.com/NateBartek',
-  linkedin: 'https://www.linkedin.com/in/your-profile',
+  linkedin: 'www.linkedin.com/in/nathan-bartek',
 }

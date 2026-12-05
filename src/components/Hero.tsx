@@ -7,7 +7,7 @@ import { TrailSign } from './TrailSign'
 
 // The scene is drawn on a 1200 x 600 grid (the viewBox) and stretched to fill the screen.
 
-// The cable runs from (0, 60) to (1200, 148). If you change it,
+// The cable runs from (0, 60) to (1200, 148). 
 // update the chair-ride keyframes in App.css to match.
 const CABLE_START_Y = 60
 const CABLE_SLOPE = 88 / 1200
@@ -27,7 +27,7 @@ const FRONT_TREES: [number, number, number][] = [
 
 const SKIERS = [
   {
-    jacket: '#E2553A',
+    jacket: '#b23de0',
     duration: 14,
     delay: 0,
     path: 'M 1000 285 C 940 330, 1000 370, 900 420 S 800 500, 860 560 S 760 640, 700 680',
