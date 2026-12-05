@@ -5,12 +5,21 @@ import { Skier } from './scene/Skier'
 import { Snowfall } from './scene/Snowfall'
 import { TrailSign } from './TrailSign'
 
-// The scene is drawn on a 1200 x 600 grid (the viewBox) and stretched to fill the screen.
+// The scene is drawn on a 1200 x 600 grid (the viewBox) and stretched to fill the hero.
+// When the hero is wider than 2:1, the bottom of the scene gets trimmed (xMidYMin slice).
 
-// The cable runs from (0, 60) to (1200, 148). 
-// update the chair-ride keyframes in App.css to match.
-const CABLE_START_Y = 60
+// How high the cable starts on the left edge. Smaller = higher up.
+// The chairs and the tower follow it automatically.
+const CABLE_START_Y = 110
+// How steeply the cable rises. If you change this, update the
+// chair-ride keyframes in App.css to match.
 const CABLE_SLOPE = 88 / 1200
+
+// The tower stands at x = 600. Its top follows the cable, so it
+// stretches or shrinks when you change CABLE_START_Y.
+const TOWER_GROUND_Y = 308
+const TOWER_TOP_Y = CABLE_START_Y + 600 * CABLE_SLOPE
+const TOWER_STRETCH = (TOWER_GROUND_Y - TOWER_TOP_Y) / (TOWER_GROUND_Y - 104)
 
 const CHAIR_COLORS = ['#E2553A', '#2F6FB0', '#F2B33D', '#3B8A3B']
 const RIDE_SECONDS = 48 // keep in sync with .chair-ride in App.css
@@ -22,12 +31,12 @@ const BACK_TREES: [number, number, number][] = [
   [380, 400, 1.6], [330, 432, 1.9], [250, 474, 2.2], [430, 476, 2], [480, 524, 2.4],
 ]
 const FRONT_TREES: [number, number, number][] = [
-  [40, 612, 4.4], [300, 646, 3.4], [960, 640, 3.2], [1048, 612, 4], [1176, 568, 3.6], [1132, 616, 4.8],
+  [40, 500, 4.4], [300, 530, 3.4], [960, 520, 3.2], [1048, 500, 4], [1176, 470, 3.6], [1132, 505, 4.8],
 ]
 
 const SKIERS = [
   {
-    jacket: '#b23de0',
+    jacket: '#E2553A',
     duration: 14,
     delay: 0,
     path: 'M 1000 285 C 940 330, 1000 370, 900 420 S 800 500, 860 560 S 760 640, 700 680',
@@ -54,7 +63,7 @@ export function Hero() {
 
   return (
     <header className="hero">
-      <svg className="hero__scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <svg className="hero__scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
         {/* sky, sun and far mountains */}
         <rect width={1200} height={600} fill="#D8ECFA" />
         <circle cx={420} cy={40} r={26} fill="#FFF3C4" />
@@ -74,11 +83,19 @@ export function Hero() {
         ))}
 
         {/* lift tower */}
-        <g stroke="#5F6B76" strokeWidth={3} fill="none">
-          <path d="M588 308 L596 106 M612 308 L604 106 M580 104 H620" />
-          <path d="M592 280 L608 240 M608 280 L592 240 M594 220 L606 180 M606 220 L594 180 M597 160 L603 125 M603 160 L597 125" />
+        <g
+          stroke="#5F6B76"
+          strokeWidth={3}
+          fill="none"
+          transform={`translate(0 ${TOWER_GROUND_Y}) scale(1 ${TOWER_STRETCH}) translate(0 ${-TOWER_GROUND_Y})`}
+        >
+          <path vectorEffect="non-scaling-stroke" d="M588 308 L596 106 M612 308 L604 106 M580 104 H620" />
+          <path
+            vectorEffect="non-scaling-stroke"
+            d="M592 280 L608 240 M608 280 L592 240 M594 220 L606 180 M606 220 L594 180 M597 160 L603 125 M603 160 L597 125"
+          />
         </g>
-        <rect x={576} y={98} width={48} height={6} rx={2} fill="#4A5560" />
+        <rect x={576} y={TOWER_TOP_Y - 6} width={48} height={6} rx={2} fill="#4A5560" />
 
         {/* cable */}
         <line x1={0} y1={CABLE_START_Y} x2={1200} y2={CABLE_START_Y + 1200 * CABLE_SLOPE} stroke="#4A5560" strokeWidth={2} />
