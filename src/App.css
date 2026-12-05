@@ -1,186 +1,402 @@
-/*  this is the styling sheet for app.tsx*/ 
-
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
+/* ---------- Hero scene ---------- */
 
 .hero {
   position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  background: #d8ecfa;
+}
 
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
+.hero__scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__title {
+  position: absolute;
+  top: clamp(24px, 6vh, 64px);
+  right: clamp(20px, 5vw, 72px);
+  text-align: right;
+}
+
+.hero__title h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.hero__title p {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: #4a6a85;
+}
+
+/* Chairs travel along the cable. The numbers follow the cable's slope (88 / 1200),
+   so if you move the cable in Hero.tsx, update these too. */
+.chair-ride {
+  animation: chair-ride 48s linear infinite;
+}
+
+@keyframes chair-ride {
+  from {
+    transform: translate(-80px, -5.87px);
   }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
+  to {
+    transform: translate(1280px, 93.87px);
   }
 }
 
-#center {
+/* A gentle swing, pivoting where the hanger grips the cable */
+.chair-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: chair-sway 3s ease-in-out infinite alternate;
+}
+
+@keyframes chair-sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+
+.flake {
+  fill: #ffffff;
+  opacity: 0.85;
+  animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(40px, 660px);
+  }
+}
+
+/* ---------- Trail sign navigation ---------- */
+
+.trail-sign {
+  position: absolute;
+  left: clamp(16px, 6vw, 80px);
+  bottom: clamp(32px, 8vh, 80px);
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+  gap: 0.6rem;
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+.trail-sign__post {
+  position: absolute;
+  left: 2.25rem;
+  top: -1rem;
+  bottom: -100vh; /* runs down past the bottom of the hero */
+  width: 12px;
+  background: #7a5236;
+  border-radius: 3px 3px 0 0;
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
+.trail-sign__plank {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: max-content;
+  padding: 0.55rem 2.2rem 0.55rem 1rem;
+  background: #f7f2e8;
+  color: #2b2b2b;
+  font-weight: 600;
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%);
+  box-shadow: inset 0 -3px 0 rgba(122, 82, 54, 0.35);
+  transform-origin: left center;
+  transition:
+    transform 0.25s ease,
+    background 0.2s ease;
+}
+
+.trail-sign__plank:hover,
+.trail-sign__plank:focus-visible {
+  transform: rotate(-4deg);
+  background: #ffe9b0;
+  outline: none;
+}
+
+/* ---------- Ski run icons ---------- */
+
+.run-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.run-icon--green {
+  background: #3b8a3b;
+  border-radius: 50%;
+}
+
+.run-icon--blue {
+  background: #1f5fa8;
+}
+
+.run-icon--black {
+  background: #16324f;
+  transform: rotate(45deg) scale(0.85);
+}
+
+/* ---------- Page sections ---------- */
+
+.section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+.section + .section {
+  border-top: 1px solid #dce7f0;
+}
+
+.section__title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  font-size: 2rem;
+}
+
+.section__title .run-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.section__lead {
+  max-width: 60ch;
+  margin: 0 0 2.5rem;
+  font-size: 1.1rem;
+  color: #36506a;
+}
+
+.section__subtitle {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.skill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  background: #ffffff;
+  border: 1px solid #dce7f0;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0;
+  font-size: 0.9rem;
+  color: #4a6a85;
+}
+
+.legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Project cards */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #dce7f0;
+  border-radius: 16px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(22, 50, 79, 0.12);
+}
+
+.card__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.card__text {
+  flex: 1;
+  margin: 0 0 1rem;
+  color: #36506a;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+  color: #1f5fa8;
+  background: #e6f1fb;
+  border-radius: 999px;
+}
+
+.card__link {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #e2553a;
+  text-decoration: none;
+}
+
+/* Lift ticket contact card */
+
+.ticket {
+  display: flex;
+  max-width: 560px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #dce7f0;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(22, 50, 79, 0.08);
+}
+
+.ticket__main {
+  flex: 1;
+  padding: 1.75rem;
+  border-right: 2px dashed #dce7f0;
+}
+
+.ticket__label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e2553a;
+}
+
+.ticket__name {
+  margin: 0.25rem 0 1rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.ticket__links {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticket__links a {
+  font-weight: 500;
+  text-decoration-color: #e2553a;
+  text-underline-offset: 3px;
+}
+
+.ticket__stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 130px;
+  padding: 1.25rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: #e2553a;
+}
+
+.ticket__barcode {
   width: 100%;
+  height: 70px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff 0 2px,
+    transparent 2px 4px,
+    #ffffff 4px 5px,
+    transparent 5px 8px
+  );
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+.footer {
+  padding: 2rem 1rem 3rem;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #4a6a85;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+  .section {
+    padding: 3.5rem 1.25rem;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  .ticket {
+    flex-direction: column;
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+
+  .ticket__main {
+    border-right: none;
+    border-bottom: 2px dashed #dce7f0;
+  }
+
+  .ticket__stub {
+    flex-direction: row;
+    width: auto;
+  }
+
+  .ticket__barcode {
+    width: 120px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .trail-sign__plank {
+    transition: none;
   }
 }
