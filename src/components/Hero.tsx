@@ -4,6 +4,8 @@ import { Pine } from './scene/Pine'
 import { Skier } from './scene/Skier'
 import { Snowfall } from './scene/Snowfall'
 import { TrailSign } from './TrailSign'
+import { useState } from 'react'
+import { ResortView } from './ResortView'
 
 // The scene is drawn on a 1200 x 600 grid (the viewBox) and stretched to fill the hero.
 // When the hero is wider than 2:1, the bottom of the scene gets trimmed (xMidYMin slice).
@@ -60,6 +62,7 @@ const SKIERS = [
 
 export function Hero() {
   const animate = !usePrefersReducedMotion()
+  const [resortOpen, setResortOpen] = useState(false)
 
   return (
     <header className="hero">
@@ -132,10 +135,13 @@ export function Hero() {
 
       <div className="hero__title">
         <h1>Nathan Bartek</h1>
-        <p>Calgary, AB</p>
+        <button type="button" className="hero__resort-button" onClick={() => setResortOpen(true)}>
+          Full page view
+        </button>
       </div>
 
       <TrailSign />
+      {resortOpen && <ResortView onClose={() => setResortOpen(false)} />}
     </header>
   )
 }

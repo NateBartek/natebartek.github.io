@@ -13,7 +13,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  border-bottom: 6px solid #16324f;
+
 }
 
 .hero__title {
@@ -497,5 +497,166 @@ main { color: #1f2937; }
 @media (max-width: 860px) {
   .about {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Full page view button (under your name) ---------- */
+
+.hero__resort-button {
+  margin-top: 0.9rem;
+  padding: 0.55rem 1.2rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #16324f;
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 #0c1d2e;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.hero__resort-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #0c1d2e;
+}
+
+.hero__resort-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0c1d2e;
+}
+
+.hero__resort-button:focus-visible {
+  outline: 3px solid #2f6fb0;
+  outline-offset: 3px;
+}
+
+/* ---------- Full resort view ---------- */
+
+.resort {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #d8ecfa;
+  animation: resort-in 0.35s ease;
+}
+
+@keyframes resort-in {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.resort__scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none; /* lets you drag skiers on a phone without scrolling */
+}
+
+.resort__bar {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: none; /* clicks pass through the bar to the scene */
+}
+
+.resort__hint {
+  margin: 0;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.9rem;
+  color: #16324f;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+}
+
+.resort__close {
+  flex-shrink: 0;
+  white-space: nowrap;
+  pointer-events: auto;
+  padding: 0.55rem 1.2rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #16324f;
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 #0c1d2e;
+  cursor: pointer;
+}
+
+.resort__close:hover {
+  background: #1f4468;
+}
+
+.resort__close:focus-visible {
+  outline: 3px solid #2f6fb0;
+  outline-offset: 3px;
+}
+
+.resort__skier {
+  cursor: grab;
+  touch-action: none;
+}
+
+.resort__skier:active {
+  cursor: grabbing;
+}
+
+.resort__smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: smoke-rise 4s ease-out infinite;
+}
+
+@keyframes smoke-rise {
+  from {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0.7;
+  }
+  to {
+    transform: translate(14px, -70px) scale(2);
+    opacity: 0;
+  }
+}
+
+.resort__cloud {
+  animation: cloud-drift linear infinite;
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-300px);
+  }
+  to {
+    transform: translateX(1900px);
+  }
+}
+
+@media (max-width: 640px) {
+  .resort__hint {
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resort,
+  .resort__smoke,
+  .resort__cloud {
+    animation: none;
   }
 }
