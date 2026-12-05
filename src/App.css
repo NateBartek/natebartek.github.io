@@ -2,9 +2,8 @@
 
 .hero {
   position: relative;
-  height: 100vh;
-  height: 100svh;
-  min-height: 520px;
+  height: 65vh;
+  min-height: 420px;
   overflow: hidden;
   background: #d8ecfa;
 }
@@ -36,8 +35,7 @@
   color: #4a6a85;
 }
 
-/* Chairs travel along the cable. The numbers follow the cable's slope (88 / 1200),
-   so if you move the cable in Hero.tsx, update these too. */
+/* the chair ride animation */
 .chair-ride {
   animation: chair-ride 48s linear infinite;
 }
@@ -51,7 +49,7 @@
   }
 }
 
-/* A gentle swing, pivoting where the hanger grips the cable */
+/* the chairlift swing */
 .chair-sway {
   transform-box: fill-box;
   transform-origin: 50% 0;
