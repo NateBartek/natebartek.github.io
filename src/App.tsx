@@ -13,7 +13,7 @@ function App() {
         <Projects />
         <Contact />
       </main>
-      <footer className="footer">© {new Date().getFullYear()} Nathan Bartek</footer>
+      <footer className="footer">© {new Date().getFullYear()} test</footer>
     </>
   )
 }

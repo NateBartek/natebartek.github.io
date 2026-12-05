@@ -42,6 +42,16 @@ export const projects: Project[] = [
     tags: ['SQL'],
   },
 ]
+export type Photo = {
+  src?: string // leave out to show a placeholder box
+  alt: string // describes the photo for screen readers and search engines
+}
+
+export const aboutPhotos: Photo[] = [
+  { alt: 'Photo of me' },
+  { alt: 'Out on the trails' },
+  { alt: 'On the slopes' },
+]
 
 export const links = {
   email: 'NathanBartek0@gmail.com',
